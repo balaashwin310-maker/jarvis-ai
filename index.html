@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020711"><meta name="description" content="JARVIS AI voice and chat assistant">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/jarvis-192.png"><link rel="apple-touch-icon" href="icons/jarvis-192.png">
+<title>JARVIS AI</title>
+<style>
+:root{--c:#49eaff;--c2:#168fc9;--line:#19708c;--txt:#e6faff;--muted:#91c3d2;--panel:rgba(2,12,24,.83)}
+*{box-sizing:border-box}body{margin:0;background:#020711;color:var(--txt);font-family:Arial,system-ui,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(0,5,13,.66),rgba(0,5,13,.84)),url("assets/user-reactor-background.jpg") center 43%/cover fixed;z-index:-2}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 45%,transparent 0,rgba(0,0,0,.38) 80%),linear-gradient(rgba(36,214,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(36,214,255,.07) 1px,transparent 1px);background-size:auto,32px 32px,32px 32px}
+.app{max-width:1180px;margin:auto;padding:12px 13px 24px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1b819d;padding:7px 4px 12px;gap:10px;background:#0208129c}
+.brand{font-size:24px;letter-spacing:5px;color:var(--c);font-weight:900;text-shadow:0 0 14px #00dfff}.tag{font-size:9px;letter-spacing:2px;color:#9cd9e7;margin-top:3px}.topright{display:flex;gap:7px;align-items:center}.status{border:1px solid #218d8a;color:#a6ffe7;padding:7px 9px;font-size:10px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:minmax(190px,1fr) minmax(300px,1.45fr) minmax(190px,1fr);gap:10px;margin-top:12px}
+.panel{background:var(--panel);border:1px solid #1a6681;box-shadow:inset 0 0 20px #04bde51b,0 0 16px #00bde51a;padding:12px;position:relative;backdrop-filter:blur(7px);min-width:0}
+.panel:before{content:"";position:absolute;top:-1px;left:12px;width:42px;height:2px;background:var(--c);box-shadow:0 0 9px var(--c)}
+.title{font-size:10px;letter-spacing:2px;color:var(--c);margin-bottom:10px}.line{height:1px;background:#15516a;margin:10px 0}
+.data{font-size:11px;line-height:1.9;color:#9ecbd8}.data b{color:#e9fcff;font-weight:600}.value{color:#8efff2}
+.center{display:flex;align-items:center;flex-direction:column;min-height:480px;text-align:center}
+.helmet{width:min(100%,300px);height:210px;margin-top:2px;filter:drop-shadow(0 0 12px #00dfff9a)}
+.arc{width:144px;height:144px;border-radius:50%;border:2px solid #63efff;display:grid;place-items:center;position:relative;margin:0 auto 9px;box-shadow:0 0 20px #00cfff9c,inset 0 0 24px #00cfff66;background:radial-gradient(circle,#caffff 0,#24dcff 12%,#075b8a 34%,#03192d 68%);animation:pulse 2.2s ease-in-out infinite}
+.arc:before,.arc:after{content:"";position:absolute;border-radius:50%;border:2px dashed #5cefff;inset:-10px;animation:spin 18s linear infinite}.arc:after{inset:-19px;border:1px solid #1da9d0;animation:spin 12s linear infinite reverse}
+.arc span{font-size:10px;font-weight:bold;letter-spacing:2px;color:#eaffff;text-shadow:0 0 9px white;z-index:1}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{box-shadow:0 0 36px #00e5ff,inset 0 0 34px #00cfff}}
+.caption{font-size:9px;letter-spacing:2px;color:#8ed9e8;margin:6px 0 8px}
+button,select,input{font:inherit}button{background:linear-gradient(135deg,#08769e,#073450);border:1px solid #37c8e9;color:#e9fcff;padding:9px 11px;border-radius:3px;font-size:11px;cursor:pointer}button.secondary{background:#071522;border-color:#28617a}button:disabled{opacity:.4}
+.mic{width:62px;height:62px;border-radius:50%;font-size:23px;box-shadow:0 0 18px #00cfff88;display:block;margin:6px auto}
+select,input{background:#041321;color:#e6faff;border:1px solid #28677e;padding:9px;border-radius:3px;font-size:11px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:0}
+.metric{display:flex;justify-content:space-between;gap:8px;font-size:11px;line-height:1.9;color:#a6cfdb}.metric b{color:#e8fbff;text-align:right}
+.weather{font-size:11px;line-height:1.65;color:#b6dce5}.weather strong{font-size:23px;color:#efffff}
+.chat{height:185px;overflow:auto;background:#010811b8;border:1px solid #17465c;padding:8px;display:flex;flex-direction:column;gap:7px}
+.msg{font-size:12px;line-height:1.5;padding:8px 10px;max-width:95%;white-space:pre-wrap}.bot{align-self:flex-start;background:#08263a;border-left:2px solid var(--c)}.user{align-self:flex-end;background:#103a4d;border-right:2px solid #72ffe7}
+.compose{display:flex;gap:6px;margin-top:7px}.compose input{flex:1;min-width:0}
+.controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.small{font-size:9px;color:#78aebf;line-height:1.55;margin-top:8px}
+.bottom{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:10px}.footer{text-align:center;color:#6192a4;font-size:9px;letter-spacing:1px;margin:15px 0}\n.mediaPreview{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.mediaPreview img,.mediaPreview video{width:100px;height:100px;object-fit:cover;border:1px solid #238aa5;border-radius:4px}.notice{font-size:10px;line-height:1.5;color:#b9dce7;background:#071a29;border:1px solid #28677e;padding:8px;margin-top:8px}.filebtn{display:inline-block;padding:9px 11px;border:1px solid #37c8e9;background:#073450;color:#e9fcff;font-size:11px;cursor:pointer}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.center{grid-column:1/-1;grid-row:1;min-height:440px}.left{grid-column:1}.right{grid-column:2}.bottom{grid-template-columns:1fr}.helmet{height:180px;width:260px}.arc{width:120px;height:120px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.center,.left,.right{grid-column:1}.center{grid-row:1}.brand{font-size:20px}.status{font-size:9px}.left,.right{min-height:auto}}
+</style>
+</head>
+<body><div class="app">
+<header class="top"><div><div class="brand">J.A.R.V.I.S</div><div class="tag">PERSONAL AI // HOLOGRAPHIC CONTROL SYSTEM</div></div><div class="topright"><select id="lang" aria-label="Language"><option value="en-IN">EN</option><option value="ta-IN">தமிழ்</option></select><div class="status" id="status">● STANDBY</div></div></header>
+<main class="grid">
+<section class="panel left">
+ <div class="title">◈ DATE & TIME</div>
+ <div class="metric"><span>TIME</span><b id="clock">--:--:--</b></div>
+ <div class="metric"><span>DATE</span><b id="date">--</b></div>
+ <div class="metric"><span>MONTH</span><b id="month">--</b></div>
+ <div class="line"></div>
+ <div class="title">◈ WEATHER REPORT</div>
+ <div class="weather"><strong id="temp">--°C</strong><br><span id="condition">Weather not loaded</span><br><span id="place">Location not selected</span><br><span id="feels">Feels like: --</span><br><span id="humidity">Humidity: --</span></div>
+ <div class="controls"><button id="weatherBtn">GET LOCAL WEATHER</button></div>
+ <div class="small">Weather uses your phone location and a free weather service. Allow location permission.</div>
+</section>
+<section class="panel center">
+ <div class="title">◈ CENTRAL AI // HOLOGRAM CORE</div>
+ <svg class="helmet" viewBox="0 0 340 230" role="img" aria-label="Original blue holographic armored AI helmet">
+ <defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7ffff"/><stop offset=".45" stop-color="#24bfe9"/><stop offset="1" stop-color="#07517d"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <g fill="#061a2a" stroke="url(#steel)" stroke-width="2.2" filter="url(#glow)">
+ <path d="M170 10 L82 37 47 88 58 160 105 205 170 222 235 205 282 160 293 88 258 37Z"/>
+ <path d="M170 24 L99 48 68 92 77 153 116 190 170 208 224 190 263 153 272 92 241 48Z"/>
+ <path d="M78 89 L142 97 154 125 92 116Z" fill="#45eaff" fill-opacity=".35"/>
+ <path d="M262 89 L198 97 186 125 248 116Z" fill="#45eaff" fill-opacity=".35"/>
+ <path d="M170 65 L151 137 170 160 189 137Z"/>
+ <path d="M94 143 L145 151 170 187 195 151 246 143 226 185 170 207 114 185Z"/>
+ <path d="M113 185 L170 197 227 185 M145 151 L170 164 195 151"/>
+ <path d="M83 48 L55 66 47 88 M257 48 L285 66 293 88"/>
+ </g><g fill="#baffff" filter="url(#glow)"><path d="M92 101 L143 107 150 116 98 111Z"/><path d="M248 101 L197 107 190 116 242 111Z"/></g>
+ </svg>
+ <div class="arc"><span>ARC REACTOR<br>J-01</span></div>
+ <div class="caption" id="listenState">AWAITING WAKE WORD: “JARVIS”</div>
+ <button class="mic" id="mic" aria-label="Talk to JARVIS">🎙</button>
+ <div class="row" style="max-width:330px;width:100%"><button id="wakeBtn">ENABLE “HEY JARVIS”</button><button class="secondary" id="stopWake">STOP LISTENING</button></div>
+ <div class="small">Wake-word listening needs microphone permission. Browser speech recognition may stop in the background or vary by phone.</div>
+</section>
+<section class="panel right">
+ <div class="title">◈ NETWORK & CONNECTIONS</div>
+ <div class="metric"><span>INTERNET</span><b id="online">CHECKING</b></div>
+ <div class="metric"><span>NETWORK TYPE</span><b id="netType">--</b></div>
+ <div class="metric"><span>EST. DOWNLINK</span><b id="downlink">--</b></div>
+ <div class="metric"><span>NETWORK QUALITY</span><b id="netQuality">--</b></div>
+ <div class="line"></div>
+ <div class="metric"><span>WI-FI / DATA</span><b id="wifi">Browser status only</b></div>
+ <div class="metric"><span>BLUETOOTH</span><b id="bt">Not checked</b></div>
+ <div class="controls"><button id="btBtn">CHECK / CONNECT BT</button><button class="secondary" id="refreshNet">REFRESH</button></div>
+ <div class="small">Web pages cannot reliably read Wi-Fi signal strength or list all phone connections. Bluetooth access requires your permission and a compatible device.</div>
+</section>
+</main>
+<div class="bottom">
+<section class="panel"><div class="title">◈ JARVIS COMMUNICATION TERMINAL</div><div class="chat" id="chat" aria-live="polite"><div class="msg bot">JARVIS: Good day. I am online. Say “Jarvis” to activate wake-word mode, or type a command.</div></div><div class="compose"><input id="entry" placeholder="Type a command in Tamil or English..." autocomplete="off"><button id="send">SEND</button></div></section>
+<section class="panel"><div class="title">◈ COMMAND & VOICE SETTINGS</div><div class="metric"><span>VOICE RESPONSE</span><b id="voiceState">ON</b></div><div class="controls"><button id="voiceToggle">VOICE ON / OFF</button><button class="secondary" id="clear">CLEAR CHAT</button></div><div class="line"></div><div class="data">TRY: “Hello Jarvis” · “What time is it?” · “Weather” · “Open help” · “நேரம் என்ன?” · “உன் பெயர் என்ன?”</div><div class="small">This free version handles built-in commands. Open-ended AI conversation needs a secure AI model connection. Weather and some device APIs require internet or browser support.</div></section>
+</div>
+<section class="panel" style="margin-top:10px">
+ <div class="title">◈ MEDIA LAB // PHOTO & VIDEO</div>
+ <div class="data">Choose photos or videos from your phone to attach to a JARVIS request.</div>
+ <div class="controls">
+  <label class="filebtn" for="mediaFiles">＋ SELECT PHOTO / VIDEO</label>
+  <input id="mediaFiles" type="file" accept="image/*,video/*" multiple hidden>
+  <button id="videoRequest">CREATE AI VIDEO REQUEST</button>
+  <button class="secondary" id="clearMedia">CLEAR FILES</button>
+ </div>
+ <div id="mediaNames" class="small">No media selected.</div><div id="mediaPreview" class="mediaPreview"></div>
+ <div class="notice">Privacy & capability: selected files are previewed in this browser only; this free website does not upload them to a server or generate AI videos yet. Actual AI photo/video generation requires connecting a compatible AI media service. Do not select private photos unless you trust the service you connect.</div>
+</section>
+<section class="panel" style="margin-top:10px">
+ <div class="title">◈ KNOWLEDGE CORE // GENERAL KNOWLEDGE</div>
+ <div class="data">Ask JARVIS about common science, geography, history, maths and general knowledge.</div>
+ <div class="small">Examples: “What is photosynthesis?”, “Capital of Japan?”, “Who wrote the Indian national anthem?”, “What is gravity?”</div>
+</section>
+<div class="footer">JARVIS AI // PERSONAL ASSISTANT // BUILD 3.1</div></div>
+<script>
+const $=id=>document.getElementById(id);let voiceOn=true,wakeOn=false,rec=null,wakeRec=null,listening=false;
+const chat=$('chat');
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function say(t,l){if(!voiceOn||!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l||(/[அ-ஹ]/.test(t)?'ta-IN':'en-IN');speechSynthesis.speak(u)}
+function answer(raw){let q=raw.toLowerCase(),ta=/[அ-ஹ]/.test(raw),n=new Date(),l=ta?'ta-IN':'en-IN',r;
+if(/^(hi|hello|hey|வணக்கம்|ஹாய்)/i.test(q)||q.includes('jarvis'))r=ta?'வணக்கம்! நான் JARVIS. உங்களுக்கு எப்படி உதவலாம்?':'Hello! I am JARVIS. How can I help you?';
+else if(q.includes('time')||q.includes('நேரம்'))r=ta?'இப்போது நேரம் '+n.toLocaleTimeString('ta-IN'):'The time is '+n.toLocaleTimeString('en-IN');
+else if(q.includes('date')||q.includes('today')||q.includes('month')||q.includes('தேதி')||q.includes('மாதம்'))r=ta?'இன்றைய தேதி '+n.toLocaleDateString('ta-IN',{day:'numeric',month:'long',year:'numeric'}):"Today's date is "+n.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+else if(q.includes('weather')||q.includes('வானிலை')){r=ta?'வானிலை அறிக்கையைப் பெற GET LOCAL WEATHER பொத்தானை அழுத்துங்கள்.':'Press GET LOCAL WEATHER to load your local weather report.'}
+else if(q.includes('your name')||q.includes('who are you')||q.includes('பெயர்'))r=ta?'என் பெயர் JARVIS. நான் உங்கள் தனிப்பட்ட AI உதவியாளர்.':'My name is JARVIS. I am your personal AI assistant.';
+else if(q.includes('help')||q.includes('உதவி'))r=ta?'நேரம், தேதி, வானிலை, என் பெயர் போன்றவற்றைக் கேளுங்கள்.':'Ask for time, date, weather, or my name.';
+else if(q.includes('thank')||q.includes('நன்றி'))r=ta?'மகிழ்ச்சி!':'You are welcome!';
+else r=ta?'இந்தக் கேள்விக்கான பதில் இன்னும் எனக்குத் தெரியாது. முழு AI உரையாடலுக்கு AI சேவை இணைப்பு தேவை.':'I do not know that yet. A connected AI service is needed for open-ended conversations.';
+add('JARVIS: '+r,'bot');say(r,l)}
+function send(v){let t=(v||$('entry').value).trim();if(!t)return;add('YOU: '+t,'user');$('entry').value='';answer(t)}
+let selectedMedia=[];
+$('mediaFiles').addEventListener('change',e=>{selectedMedia=Array.from(e.target.files||[]);const box=$('mediaPreview');box.innerHTML='';$('mediaNames').textContent=selectedMedia.length?selectedMedia.map(f=>f.name).join(' • '):'No media selected.';selectedMedia.forEach(f=>{let url=URL.createObjectURL(f);let el=document.createElement(f.type.startsWith('video/')?'video':'img');el.src=url;if(el.tagName==='VIDEO'){el.controls=true;el.muted=true}box.appendChild(el)})});
+$('clearMedia').onclick=()=>{$('mediaFiles').value='';selectedMedia=[];$('mediaPreview').innerHTML='';$('mediaNames').textContent='No media selected.'};
+$('videoRequest').onclick=()=>{if(!selectedMedia.length){add('JARVIS: Please select at least one photo or video first.','bot');say('Please select a photo or video first.');return}let n=selectedMedia.length;let msg=`I have selected ${n} media file(s). Please help me plan an AI video using these files.`;add('YOU: '+msg,'user');let reply='Media selected in this browser. I can help write a video script and storyboard, but AI video rendering is not connected in this free build. Connect a trusted AI video-generation service to create the finished video.';add('JARVIS: '+reply,'bot');say(reply)};
+$('send').onclick=()=>send();$('entry').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+$('voiceToggle').onclick=()=>{voiceOn=!voiceOn;$('voiceState').textContent=voiceOn?'ON':'OFF';if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel()};
+$('clear').onclick=()=>{chat.innerHTML='';add('JARVIS: Terminal cleared. Ready.','bot')};
+function updateClock(){let n=new Date();$('clock').textContent=n.toLocaleTimeString('en-IN');$('date').textContent=n.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});$('month').textContent=n.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}updateClock();setInterval(updateClock,1000);
+function network(){let c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;$('online').textContent=navigator.onLine?'CONNECTED':'OFFLINE';$('wifi').textContent=navigator.onLine?'Internet available':'No internet';if(c){$('netType').textContent=c.effectiveType||c.type||'Unknown';$('downlink').textContent=c.downlink?c.downlink+' Mbps':'Unavailable';$('netQuality').textContent=c.effectiveType?c.effectiveType.toUpperCase():'Unknown'}else{$('netType').textContent='Not exposed';$('downlink').textContent='Not exposed';$('netQuality').textContent='Unavailable'}}network();window.addEventListener('online',network);window.addEventListener('offline',network);if(navigator.connection)navigator.connection.addEventListener?.('change',network);$('refreshNet').onclick=network;
+function weatherCode(c){if(c===0)return'Clear sky';if([1,2].includes(c))return'Partly cloudy';if(c===3)return'Overcast';if([45,48].includes(c))return'Fog';if(c>=51&&c<=67)return'Drizzle / rain';if(c>=71&&c<=77)return'Snow';if(c>=80&&c<=82)return'Rain showers';if(c>=95)return'Thunderstorm';return'Weather update'}
+$('weatherBtn').onclick=()=>{if(!navigator.geolocation){$('condition').textContent='Location not supported';return}$('condition').textContent='Getting your location…';navigator.geolocation.getCurrentPosition(async p=>{try{let lat=p.coords.latitude,lon=p.coords.longitude;let u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code&timezone=auto`;let res=await fetch(u);if(!res.ok)throw Error('weather');let j=await res.json(),c=j.current;$('temp').textContent=Math.round(c.temperature_2m)+'°C';$('condition').textContent=weatherCode(c.weather_code);$('place').textContent='Local area weather';$('feels').textContent='Feels like: '+Math.round(c.apparent_temperature)+'°C';$('humidity').textContent='Humidity: '+c.relative_humidity_2m+'%'}catch(e){$('condition').textContent='Could not load weather. Check internet.'}},()=>{$('condition').textContent='Location permission denied. Enable location in Chrome settings.'},{enableHighAccuracy:false,timeout:12000})};
+async function bluetooth(){if(!('bluetooth'in navigator)){$('bt').textContent='Not supported';return}try{$('bt').textContent='Choose device…';let d=await navigator.bluetooth.requestDevice({acceptAllDevices:true});$('bt').textContent='Selected: '+(d.name||'Bluetooth device');d.addEventListener('gattserverdisconnected',()=>{$('bt').textContent='Disconnected'});if(d.gatt){try{await d.gatt.connect();$('bt').textContent='Connected: '+(d.name||'device')}catch(e){$('bt').textContent='Selected; connection unsupported'}}}catch(e){$('bt').textContent=e.name==='NotFoundError'?'No device selected':'Permission unavailable'}}$('btBtn').onclick=bluetooth;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function makeRecognition(continuous){if(!SR)return null;let r=new SR();r.continuous=continuous;r.interimResults=continuous;r.maxAlternatives=1;return r}
+rec=makeRecognition(false);
+if(rec){rec.onstart=()=>{$('status').textContent='● LISTENING';$('listenState').textContent='LISTENING…'};rec.onresult=e=>send(e.results[0][0].transcript);rec.onerror=e=>{$('listenState').textContent='VOICE ERROR: '+e.error};rec.onend=()=>{$('status').textContent=wakeOn?'● WAKE MODE':'● STANDBY';if(!wakeOn)$('listenState').textContent='AWAITING WAKE WORD: “JARVIS”'};$('mic').onclick=()=>{try{rec.lang=$('lang').value;rec.start()}catch(e){}}}else{$('mic').disabled=true;$('listenState').textContent='VOICE INPUT NOT SUPPORTED'};
+function startWake(){if(!SR){$('listenState').textContent='Speech recognition unsupported in this browser';return}if(wakeRec){try{wakeRec.stop()}catch(e){}}wakeOn=true;wakeRec=makeRecognition(true);wakeRec.lang=$('lang').value;wakeRec.onstart=()=>{$('status').textContent='● WAKE MODE';$('listenState').textContent='SAY “JARVIS” TO ACTIVATE'};wakeRec.onresult=e=>{let transcript='';for(let i=e.resultIndex;i<e.results.length;i++){transcript+=e.results[i][0].transcript;if(e.results[i].isFinal){let t=transcript.trim();if(/jarvis/i.test(t)){let cmd=t.replace(/.*?jarvis/i,'').trim();if(cmd){send(cmd)}else{add('JARVIS: Yes? I am listening.','bot');say('Yes? I am listening.');$('listenState').textContent='JARVIS ACTIVATED - SPEAK YOUR COMMAND'}}transcript=''}}};wakeRec.onerror=e=>{$('listenState').textContent='Wake mode paused: '+e.error};wakeRec.onend=()=>{if(wakeOn){setTimeout(()=>{try{wakeRec.start()}catch(e){}},900)}else{$('status').textContent='● STANDBY'}};try{wakeRec.start()}catch(e){$('listenState').textContent='Tap enable again'}}function stopWake(){wakeOn=false;if(wakeRec)try{wakeRec.stop()}catch(e){}$('status').textContent='● STANDBY';$('listenState').textContent='WAKE WORD DISABLED'}$('wakeBtn').onclick=startWake;$('stopWake').onclick=stopWake;
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
